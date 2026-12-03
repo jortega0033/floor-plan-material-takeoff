@@ -1,17 +1,17 @@
 # Architecture
 
-Chrome calls the local HTTP adapter. The adapter serves a fixed set of browser files and translates requests into typed engine calls. The engine accepts plain values. Database transactions belong to the persistence layer. Tests and the future CLI call the same engine directly.
+The sweep creates exact atomic edges with source IDs. The subdivision derives faces and boundary cycles from those pieces. Opening checks use the source edges and the containing faces. Quantity code reads validated areas. The grid reference lives in test code. SQLite revisions hold inputs, and the browser draws the saved plan and reports results through the local adapter.
 
-| Path | Ticket | Responsibility |
-| --- | --- | --- |
-| `floor_plan_material_takeoff/server.py` | MT-01 | Loopback entry point and static resource allowlist. |
-| `floor_plan_material_takeoff/contracts.py` | MT-01 | Set up plans, materials and fixtures. |
-| `floor_plan_material_takeoff/geometry.py` | MT-02 | Build orthogonal polygon checks. |
-| `floor_plan_material_takeoff/materials.py` | MT-03 | Calculate material orders. |
-| `floor_plan_material_takeoff/oracle.py` | MT-04 | Cross-check with an independent grid. |
-| `floor_plan_material_takeoff/browser.py` | MT-05 | Build drawing and quantities in Chrome. |
-| `floor_plan_material_takeoff/verification.py` | MT-06 | Connect saved revisions and offline export. |
+| Path | Ticket | Phase | Responsibility |
+| --- | --- | ---: | --- |
+| `floor_plan_material_takeoff/contracts.py` | #2 MT-01 | 1 | Build the exact intersection sweep. |
+| `floor_plan_material_takeoff/geometry.py` | #2 MT-01 | 1 | Build the exact intersection sweep. |
+| `floor_plan_material_takeoff/subdivision.py` | #3 MT-02 | 1 | Build the subdivision and extract rooms. |
+| `floor_plan_material_takeoff/openings.py` | #4 MT-03 | 1 | Validate openings and name the bad edges. |
+| `floor_plan_material_takeoff/materials.py` | #5 MT-04 | 1 | Compute exact quantities and the grid reference. |
+| `floor_plan_material_takeoff/oracle.py` | #5 MT-04 | 1 | Compute exact quantities and the grid reference. |
+| `floor_plan_material_takeoff/revisions.py` | #6 MT-05 | 1 | Save and recover valid plan revisions. |
+| `floor_plan_material_takeoff/browser.py` | #7 MT-06 | 1 | Build the SVG editor, report and export. |
+| `floor_plan_material_takeoff/verification.py` | #7 MT-06 | 1 | Build the SVG editor, report and export. |
 
-contracts owns plan input and revisions. geometry has no HTTP or database imports. It returns validated rings, edge lengths and exact areas. materials consumes those results and retains the source room breakdown. browser uses the saved revision ID for the graph, table, print data and export.
-
-The current entry point starts the server and serves the scaffold page. Each planned module names its implementation ticket. See the [phase 1 plan](PROJECT-PLAN.md) for payload fields and hand-worked cases.
+The scaffold entry point starts a loopback server and serves its static page. The planned modules name their implementation tickets. See the [phase 1 plan](PROJECT-PLAN.md) for the engine contracts and fixture values.

@@ -1,3 +1,3 @@
-"""Planned for MT-05. Build drawing and quantities in Chrome."""
+"""Build the SVG editor, report and export. Planned work for MT-06 (#7)."""
 
-TICKET = "MT-05"
+TICKET = "MT-06"

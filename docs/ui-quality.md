@@ -4,4 +4,6 @@ The phase 1 browser ticket covers the workflow in [the plan](PROJECT-PLAN.md). K
 
 Support SVG point selection and a labelled coordinate form with the same actions. Show outer and opening outlines distinctly in text and on the diagram. Group print rows by material and keep revision and units at the top.
 
+Show exact coordinate values alongside the SVG. Match each rejected intersection or opening to its original edge IDs in the editor and in text.
+
 Check the workflow with the keyboard, light and dark system themes, and 200 percent zoom. Use a 375 CSS pixel viewport and a desktop viewport. Confirm the page scrolls to the current error and the report remains readable when printed. Use [the shared colors](design-tokens.md) throughout.

@@ -1,3 +1,3 @@
-"""Planned for MT-02. Build orthogonal polygon checks."""
+"""Build the exact intersection sweep. Planned work for MT-01 (#2)."""
 
-TICKET = "MT-02"
+TICKET = "MT-01"
