@@ -1,0 +1,7 @@
+[project]
+name = "floor-plan-material-takeoff"
+description = "Construction material estimation"
+version = "0.1.0"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = []
