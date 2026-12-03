@@ -1,3 +1,3 @@
-"""Planned for MT-06. Connect saved revisions and offline export."""
+"""Build the SVG editor, report and export. Planned work for MT-06 (#7)."""
 
 TICKET = "MT-06"
